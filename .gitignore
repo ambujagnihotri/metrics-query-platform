@@ -1,0 +1,29 @@
+# Angular cache
+frontend/.angular/
+
+# Coverage reports
+frontend/coverage/
+
+# VSCode workspace storage
+.vscode/
+
+# Mac files
+.DS_Store
+
+# Logs
+*.log
+
+# Maven target
+target/
+
+# Frontend dependencies/builds
+frontend/node_modules/
+frontend/dist/
+
+# H2 database files
+*.mv.db
+*.trace.db
+data/
+
+#Help files
+HELP.md

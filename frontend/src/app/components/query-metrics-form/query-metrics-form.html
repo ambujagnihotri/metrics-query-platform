@@ -1,0 +1,65 @@
+<form [formGroup]="queryForm">
+  <div class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Sensor IDs</mat-label>
+      <input matInput placeholder="sensor-1,sensor-2" formControlName="sensorIds" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Metric Types</mat-label>
+      <mat-select multiple formControlName="metricTypes">
+        @for (metricType of metricTypes; track metricType) {
+          <mat-option [value]="metricType">
+            {{ metricType }}
+          </mat-option>
+        }
+      </mat-select>
+      @if (queryForm.get('metricTypes')?.hasError('required')) {
+        <mat-error> At least one metric type is required </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Statistic Type</mat-label>
+      <mat-select formControlName="statisticType">
+        @for (statisticType of statisticTypes; track statisticType) {
+          <mat-option [value]="statisticType">
+            {{ statisticType }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Start Date</mat-label>
+      <input matInput [matDatepicker]="startPicker" formControlName="startDate" />
+      <mat-datepicker-toggle matIconSuffix [for]="startPicker"> </mat-datepicker-toggle>
+      <mat-datepicker #startPicker />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>End Date</mat-label>
+      <input matInput [matDatepicker]="endPicker" formControlName="endDate" />
+      <mat-datepicker-toggle matIconSuffix [for]="endPicker"> </mat-datepicker-toggle>
+      <mat-datepicker #endPicker />
+    </mat-form-field>
+  </div>
+
+  <div class="form-actions">
+    <button
+      mat-raised-button
+      color="primary"
+      type="button"
+      [disabled]="queryForm.invalid || isLoading"
+      (click)="submitQuery()"
+    >
+      @if (isLoading) {
+        <mat-spinner diameter="20"> </mat-spinner>
+
+        <span>Querying...</span>
+      } @else {
+        <span>Query Metrics</span>
+      }
+    </button>
+  </div>
+</form>

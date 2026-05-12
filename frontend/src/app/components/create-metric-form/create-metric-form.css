@@ -1,0 +1,30 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+button {
+  margin-top: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+button {
+  min-width: 180px;
+}
+
+button .mdc-button__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

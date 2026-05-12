@@ -1,0 +1,24 @@
+@if ((queryResults$ | async)?.length === 0) {
+  <div class="empty-results">
+    <h3>No Results Yet</h3>
+    <p>Query metric data to see results here.</p>
+  </div>
+} @else {
+  <div class="results-grid">
+    @for (result of queryResults$ | async; track result.metricType) {
+      <div class="result-card">
+        <h3 class="metric-title">
+          {{ result.metricType }}
+        </h3>
+
+        @if (result.hasData) {
+          <p class="metric-value">
+            {{ result.value }}
+          </p>
+        } @else {
+          <p class="no-data-text">No data available</p>
+        }
+      </div>
+    }
+  </div>
+}
